@@ -392,8 +392,8 @@ main .featured-post .badge, main .blog-card .badge { background-color: var(--b-t
 /* =============================================
    Phone overflow fixes (blog posts)
    Posts were wider than a phone screen, which zooms the page out and pushes
-   fixed bars off the visible area. Found by auditing scrollWidth at 390 and
-   320px. Each rule only changes something that was already overflowing.
+   fixed bars off the visible area. Found by auditing scrollWidth at 390px.
+   Rules are scoped so a post that already fit is not changed.
    ============================================= */
 @media (max-width: 767.98px) {
     /* Long unbroken links, DOIs and identifiers in the article body and
@@ -404,18 +404,11 @@ main .featured-post .badge, main .blog-card .badge { background-color: var(--b-t
         overflow-wrap: break-word;
     }
 
-    /* Byline row (date, read time, badges) and the top share row were
-       single-line flex rows, so they ran off the screen. */
-    article > header .d-flex.align-items-center,
-    .share-buttons-top {
+    /* Opt-in: add class "byline-wrap" to a post's byline row (date, read time,
+       badges) when it is a single-line flex row that runs off the screen. Not
+       applied sitewide because wrapping also re-flows rows that only fit by
+       squeezing their text. */
+    .byline-wrap {
         flex-wrap: wrap;
-    }
-
-    /* A table that sits directly in the article body (not inside a
-       .table-responsive wrapper) scrolls sideways instead of widening the page. */
-    .blog-content > table {
-        display: block;
-        max-width: 100%;
-        overflow-x: auto;
     }
 }
