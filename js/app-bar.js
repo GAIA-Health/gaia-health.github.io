@@ -76,7 +76,7 @@
   var dismissed = false;
   var shownOnce = false;
   var inputFocused = false;
-  var blocking = 0; // .blog-cta-box / footer elements currently in view
+  var blocking = new Set(); // .blog-cta-box / footer elements currently in view
 
   function consentUp() {
     var b = document.getElementById('cookie-consent-banner');
@@ -86,7 +86,7 @@
 
   function update() {
     if (!bar || dismissed) return;
-    var want = timerDone && !consentUp() && blocking === 0 && !inputFocused;
+    var want = timerDone && !consentUp() && blocking.size === 0 && !inputFocused;
     if (want) {
       if (!bar.classList.contains('is-visible')) {
         bar.classList.add('is-visible');
@@ -148,9 +148,9 @@
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
-          blocking += en.isIntersecting ? 1 : -1;
+          if (en.isIntersecting) blocking.add(en.target);
+          else blocking.delete(en.target);
         });
-        if (blocking < 0) blocking = 0;
         update();
       }, { rootMargin: '0px 0px 96px 0px' });
       var targets = document.querySelectorAll('.blog-cta-box, footer');
