@@ -8,6 +8,7 @@
 //   node scripts/asc/asc-metadata.mjs audit                       # editable version + appInfo state per locale
 //   node scripts/asc/asc-metadata.mjs apply metadata-jun16.json   # dry run (shows every change)
 //   node scripts/asc/asc-metadata.mjs apply metadata-jun16.json --apply
+//   node scripts/asc/asc-metadata.mjs check-rename <config.json>     # read-only: staged text == live text with only the name swapped
 //
 // Config shape (paths relative to scripts/asc/):
 //   { "descriptionFile": "metadata/description-en-US.txt",
@@ -201,13 +202,58 @@ async function cmdApply(configFile, apply) {
   console.log(apply ? '\nStaged ✓ — review in App Store Connect; goes live only when the version is submitted + released.' : '\nDry run only. Re-run with --apply to stage.');
 }
 
+// check-rename <config.json> [from] [to]: read-only. Proves that every name, description and
+// What's New string in the config is the store's current text with ONLY the product name swapped
+// (default Veya -> Wove, in Title, UPPER and lower case). Run it right before `apply --apply`:
+// if someone edited the store text after the config was built, the apply would silently revert it.
+// Reads the newest version that is not yet on sale (pending or editable), so it works before and
+// after the version is pulled back. Exits 1 on any locale that is not a pure name swap.
+async function cmdCheckRename(configFile, from = 'Veya', to = 'Wove') {
+  const cfg = JSON.parse(fs.readFileSync(path.resolve(HERE, configFile), 'utf8'));
+  const appId = need('ASC_APP_ID');
+  const st = (x) => x.attributes.appStoreState || x.attributes.appVersionState || x.attributes.state;
+  const vers = (await api('GET', `/v1/apps/${appId}/appStoreVersions?filter[platform]=IOS&limit=10`)).data;
+  const v = vers.find((x) => st(x) !== 'READY_FOR_SALE') || vers[0];
+  const infos = (await api('GET', `/v1/apps/${appId}/appInfos?limit=5`)).data;
+  const info = infos.find((x) => st(x) !== 'READY_FOR_SALE' && st(x) !== 'READY_FOR_DISTRIBUTION') || infos[0];
+  console.log(`Read-only check against version ${v.attributes.versionString} (${st(v)}), appInfo (${st(info)}). Swap: ${from} -> ${to}\n`);
+  const vls = Object.fromEntries((await versionLocs(v.id)).map((l) => [l.attributes.locale, l.attributes]));
+  const ils = Object.fromEntries((await infoLocs(info.id)).map((l) => [l.attributes.locale, l.attributes]));
+  const pairs = [[from, to], [from.toUpperCase(), to.toUpperCase()], [from.toLowerCase(), to.toLowerCase()]];
+  const swap = (t) => pairs.reduce((acc, [a, b]) => acc.split(a).join(b), t ?? '');
+  const fields = [['name', cfg.name, (loc) => ils[loc]?.name], ['description', cfg.descriptions, (loc) => vls[loc]?.description], ['whatsNew', cfg.whatsNew, (loc) => vls[loc]?.whatsNew]];
+  let bad = 0;
+  for (const [label, staged, live] of fields) {
+    if (!staged) { console.log(`${label}: not in config`); continue; }
+    const res = { swap: [], applied: [], differs: [], missing: [], oldName: [] };
+    for (const [loc, want] of Object.entries(staged)) {
+      const cur = live(loc);
+      if (new RegExp(from, 'i').test(want)) res.oldName.push(loc);
+      if (cur == null) res.missing.push(loc);
+      else if (cur === want) res.applied.push(loc);
+      else if (swap(cur) === want) res.swap.push(loc);
+      else res.differs.push(loc);
+    }
+    const n = Object.keys(staged).length;
+    console.log(`${label}: ${res.swap.length}/${n} name-only swap of the live text, ${res.applied.length}/${n} already applied`);
+    for (const [k, why] of [['differs', 'live text is NOT the staged text minus the name swap (store was edited, or config reworded)'], ['missing', 'locale not on the store'], ['oldName', `staged text still contains ${from}`]]) {
+      if (res[k].length) { bad += res[k].length; console.log(`  PROBLEM ${why}: ${res[k].join(', ')}`); }
+    }
+  }
+  const storeOnly = Object.keys(vls).filter((loc) => !(cfg.descriptions || {})[loc] || !(cfg.name || {})[loc] || (cfg.whatsNew && !cfg.whatsNew[loc]));
+  if (storeOnly.length) { bad += storeOnly.length; console.log(`  PROBLEM store locale with no staged text: ${storeOnly.join(', ')}`); }
+  console.log(bad ? `\nNOT CLEAN: ${bad} problem(s). Do not apply.` : '\nCLEAN: every staged string is the live text with only the name changed.');
+  if (bad) process.exit(1);
+}
+
 const argv = process.argv.slice(2);
 const apply = argv.includes('--apply');
 const [cmd, a] = argv.filter((x) => x !== '--apply');
 try {
   if (cmd === 'audit') await cmdAudit();
   else if (cmd === 'apply' && a) await cmdApply(a, apply);
-  else { console.log('Usage:\n  node scripts/asc/asc-metadata.mjs audit\n  node scripts/asc/asc-metadata.mjs apply <config.json> [--apply]'); process.exit(1); }
+  else if (cmd === 'check-rename' && a) await cmdCheckRename(a, ...argv.filter((x) => x !== '--apply').slice(2));
+  else { console.log('Usage:\n  node scripts/asc/asc-metadata.mjs audit\n  node scripts/asc/asc-metadata.mjs apply <config.json> [--apply]\n  node scripts/asc/asc-metadata.mjs check-rename <config.json> [from] [to]   # read-only'); process.exit(1); }
 } catch (e) {
   console.error('\nError:', e.message);
   process.exit(1);
