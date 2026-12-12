@@ -5,7 +5,7 @@
  *
  * Keep the App Store UTM generic (ct=gogogaia.com): never per-page ct= tokens.
  */
-export const BRAND = 'Veya';
+export const BRAND = 'Wove';
 export const FORMER_NAME = 'Go Go Gaia';
 export const FORMERLY = `${BRAND} (formerly ${FORMER_NAME})`;
 export const APP_STORE_URL = 'https://apps.apple.com/app/apple-store/id6608432371?pt=127249655&ct=gogogaia.com&mt=8';
