@@ -1,7 +1,7 @@
-# Go Go Gaia Website Documentation
+# Wove Website Documentation (www.go-go-gaia.com)
 
 ## Overview
-This is the marketing website for Go Go Gaia, an all-in-one women's health tracking app developed by Wove Inc. (formerly Holland Neurotech Inc.) The website is hosted on GitHub Pages at www.go-go-gaia.com.
+This is the marketing website for Wove (formerly Go Go Gaia, then Veya), an all-in-one women's health tracking app developed by Wove Inc. (formerly Holland Neurotech Inc.). The website is hosted on GitHub Pages at www.go-go-gaia.com.
 
 ## Project Structure
 ```
@@ -46,7 +46,7 @@ gaia-health.github.io/
 - Google Fonts (Quicksand — the only loaded web font; Georgia for serif accents. Verified against styles.css 2026-07-15; an earlier version of this doc wrongly said Montserrat/Open Sans)
 
 ## App Information
-- **App Name**: Go Go Gaia
+- **App Name**: Wove (never write Veya or Go Go Gaia as the current name; `scripts/rename-veya-to-wove.py` fixes pages that do)
 - **Platform**: iOS (App Store)
 - **Company**: Wove Inc. (formerly Holland Neurotech Inc.)
 - **Contact**: abby@wovewomen.com
