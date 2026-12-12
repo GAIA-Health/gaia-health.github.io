@@ -1,7 +1,7 @@
 # Go Go Gaia Website Documentation
 
 ## Overview
-This is the marketing website for Go Go Gaia, an all-in-one women's health tracking app developed by Holland Neurotech Inc. The website is hosted on GitHub Pages at www.go-go-gaia.com.
+This is the marketing website for Go Go Gaia, an all-in-one women's health tracking app developed by Wove Inc. (formerly Holland Neurotech Inc.) The website is hosted on GitHub Pages at www.go-go-gaia.com.
 
 ## Project Structure
 ```
@@ -48,7 +48,7 @@ gaia-health.github.io/
 ## App Information
 - **App Name**: Go Go Gaia
 - **Platform**: iOS (App Store)
-- **Company**: Holland Neurotech Inc.
+- **Company**: Wove Inc. (formerly Holland Neurotech Inc.)
 - **Contact**: abby@wovewomen.com
 - **Social Media**: 
   - Twitter: @holland_neuro

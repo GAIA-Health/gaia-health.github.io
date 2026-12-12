@@ -16,7 +16,7 @@ import subprocess
 import sys
 
 WOVE = "https://hellowove.com/"
-OWN_NAMES = {"Holland Neurotech Inc.", "Wove", "Veya", "VEYA", "Go Go Gaia"}
+OWN_NAMES = {"Holland Neurotech Inc.", "Wove Inc.", "Wove", "Veya", "VEYA", "Go Go Gaia"}
 SKIP_DIRS = (".claude/", "tests/", "node_modules/")
 BLOCK = re.compile(r'(<script type="application/ld\+json"[^>]*>)(.*?)(</script>)', re.S)
 STUB = re.compile(r'http-equiv="refresh"', re.I)
