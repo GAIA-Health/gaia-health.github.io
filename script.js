@@ -1,5 +1,5 @@
 /**
- * Veya - Custom JavaScript
+ * Wove - Custom JavaScript
  * Modern interactive features for the women's health app website
  */
 
@@ -981,7 +981,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // OVERLAP MAP — A/B Variant B
     // Single-ring chord diagram with 4 toggleable layers:
     // symptoms, treatments, tests, comorbidities. Adapted from the
-    // Veya overlap-map design, rewritten in vanilla SVG against the
+    // Wove overlap-map design, rewritten in vanilla SVG against the
     // brand palette.
     // =========================================
     (function initOverlapMap() {
