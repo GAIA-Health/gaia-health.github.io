@@ -1,11 +1,11 @@
 # Wove
 
-> Wove (formerly Go Go Gaia) is a women's health tracker for iOS that investigates: it connects cycle, sleep, food, symptoms, labs and wearable data, finds patterns, and helps users test what drives their symptoms. Made by Holland Neurotech Inc. It covers cycle tracking, pregnancy, postpartum, PCOS, perimenopause, endometriosis, IVF, fertility, symptoms, mood, habits, and nutrition in one dashboard. The website publishes comparison guides, app reviews, and educational content on women's health topics.
+> Wove (formerly Go Go Gaia) is a women's health tracker for iOS that investigates: it connects cycle, sleep, food, symptoms, labs and wearable data, finds patterns, and helps users test what drives their symptoms. Made by Wove Inc. (formerly Holland Neurotech Inc.). It covers cycle tracking, pregnancy, postpartum, PCOS, perimenopause, endometriosis, IVF, fertility, symptoms, mood, habits, and nutrition in one dashboard. The website publishes comparison guides, app reviews, and educational content on women's health topics.
 
 ## About the company
 
 - App: Wove (iOS)
-- Company: Holland Neurotech Inc.
+- Company: Wove Inc.
 - Website: https://www.go-go-gaia.com/
 - App Store: https://apps.apple.com/app/apple-store/id6608432371?pt=127249655&ct=llms&mt=8
 - Contact: abby@wovewomen.com

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Rename the brand Veya to Wove in place. No URL, file path, anchor or id moves.
 
-Three independent passes, each re-runnable (a second run changes nothing):
+Four independent passes, each re-runnable (a second run changes nothing):
 
   python3 scripts/rename-veya-to-wove.py name    # Veya / VEYA -> Wove, whole word only
   python3 scripts/rename-veya-to-wove.py links   # https://myveya.com/ -> https://hellowove.com/
   python3 scripts/rename-veya-to-wove.py email   # abby@myveya.com -> abby@wovewomen.com
+  python3 scripts/rename-veya-to-wove.py company # Holland Neurotech Inc. -> Wove Inc.
   python3 scripts/rename-veya-to-wove.py check   # compare the working tree with origin/main
 
 Add --write to edit files; without it the pass only prints what it would do.
@@ -16,6 +17,13 @@ What the name pass never touches:
     what-is-veya id, the App Store slug and the veya-brand repo path.
   - the dated App Store citations, which name the listing as it was when read.
   - the four meta-refresh redirect stubs, .claude/, tests/ and scripts/.
+
+What the company pass keeps as Holland Neurotech Inc.:
+  - App Store citations and "Listing publisher" table rows, because that is
+    still the seller name on the store listing.
+  - hollandneurotech.com links, the @holland_neuro handles and the bundle id.
+Where the company is introduced ("operated by", "built by", "Made by") it
+becomes "Wove Inc. (formerly Holland Neurotech Inc.)".
 """
 import json
 import re
@@ -41,7 +49,23 @@ SAMEAS_MYVEYA = re.compile(r'[ \t]*"https://myveya\.com/",\r?\n')
 MYVEYA_SITE = re.compile(r"https://myveya\.com/?(?![\w.-])")
 OLD_EMAIL, NEW_EMAIL = "abby@myveya.com", "abby@wovewomen.com"
 
-PROTECTED = ["app.myveya", "go-go-gaia", "gogogaia", 'id="veya"', "#veya", "what-is-veya",
+OLD_CO, NEW_CO = "Holland Neurotech Inc.", "Wove Inc."
+FORMERLY_CO = f"{NEW_CO} (formerly {OLD_CO})"
+CO_HOLD = [
+    f"(formerly {OLD_CO})",
+    f"listing ({OLD_CO})",
+    f"{OLD_CO} Veya: Womens Health Tracker",
+    f"{OLD_CO} Wove App Store listing",
+    f'</sup></td><td class="text-center">{OLD_CO}</td></tr>',
+]
+COMPANY = re.compile(
+    "(" + "|".join(re.escape(c) for c in CO_HOLD) + ")"
+    r"|((?:operated by|built by|Made by) )Holland Neurotech Inc\.((?= [A-Z]|\"))?"
+    r"|Holland Neurotech Inc\."
+    r"|(?<=<td class=\"text-center\">)Holland Neurotech(?=</td>)"
+)
+
+PROTECTED = ["hollandneurotech", "holland_neuro", "app.myveya", "go-go-gaia", "gogogaia", 'id="veya"', "#veya", "what-is-veya",
              "veya-womens-health-tracker", "readings-veya", "veya-brand"]
 URL_ATTR = re.compile(r'\b(?:href|src|srcset|action|poster)="([^"]*)"|<loc>([^<]*)</loc>')
 LDJSON = re.compile(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
@@ -62,7 +86,17 @@ def pass_email(text):
     return text.replace(OLD_EMAIL, NEW_EMAIL)
 
 
-PASSES = {"name": pass_name, "links": pass_links, "email": pass_email}
+def pass_company(text):
+    def sub(m):
+        if m.group(1):
+            return m.group(1)
+        if m.group(2):
+            return m.group(2) + FORMERLY_CO + ("." if m.group(3) is not None else "")  # the old "Inc." also ended the sentence
+        return NEW_CO
+    return COMPANY.sub(sub, text)
+
+
+PASSES = {"name": pass_name, "links": pass_links, "email": pass_email, "company": pass_company}
 
 
 def files():
@@ -101,8 +135,8 @@ def check():
             if old != new:
                 problems.append(f"{path}: redirect stub changed")
             continue
-        # 1. apart from the link and email passes, only name tokens differ
-        expect = pass_email(pass_links(old))
+        # 1. apart from the link, email and company passes, only name tokens differ
+        expect = pass_company(pass_email(pass_links(old)))
         if NAME_TOKEN.split(expect) != NAME_TOKEN.split(new):
             problems.append(f"{path}: something other than the name changed")
         # 2. protected tokens keep their counts
@@ -125,19 +159,19 @@ def check():
         for ob, nb in zip(old_blocks, new_blocks):
             blocks += 1
             try:
-                want = json.loads(pass_name(pass_email(pass_links(ob))))
+                want = json.loads(pass_name(pass_company(pass_email(pass_links(ob)))))
                 if json.loads(nb) != want:
                     problems.append(f"{path}: JSON-LD differs from expected")
             except json.JSONDecodeError as err:
                 problems.append(f"{path}: JSON-LD does not parse ({err})")
         # 5. what is left of the old name
-        for m in re.finditer(r".{0,50}(?<![A-Za-z])(?:Veya|VEYA)(?![A-Za-z]).{0,40}", new):
+        for m in re.finditer(r".{0,50}(?:(?<![A-Za-z])(?:Veya|VEYA)(?![A-Za-z])|Holland Neurotech).{0,40}", new):
             residue.setdefault(m.group(0).strip()[:120], []).append(path)
     print(f"JSON-LD blocks checked: {blocks}")
     print(f"URL values that changed ({sum(url_changes.values())}):")
     for key, n in sorted(url_changes.items(), key=lambda kv: -kv[1]):
         print(f"  {n:4d}  {key}")
-    print(f"old name still present ({sum(len(v) for v in residue.values())} places):")
+    print(f"old names still present ({sum(len(v) for v in residue.values())} places):")
     for key, paths in sorted(residue.items(), key=lambda kv: -len(kv[1])):
         print(f"  {len(paths):4d}  {key}")
     print(f"problems: {len(problems)}")
