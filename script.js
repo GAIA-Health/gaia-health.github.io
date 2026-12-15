@@ -670,7 +670,7 @@ document.addEventListener('DOMContentLoaded', function() {
             { from: 'pcos',     to: 'thyroid',     label: "3x Hashimoto's risk",               w: 3.5 },
             { from: 'endo',     to: 'fertility',   label: '30-50% infertility',                w: 4 },
             { from: 'endo',     to: 'adeno',       label: '20-40% co-occurrence',              w: 3.5 },
-            { from: 'endo',     to: 'autoimmune',  label: '42% autoimmune comorbidity',        w: 3 },
+            { from: 'endo',     to: 'autoimmune',  label: 'Endo linked to several autoimmune conditions', w: 3 },
             { from: 'endo',     to: 'fibroids',    label: '12-26% co-occurrence',              w: 2.5 },
             { from: 'peri',     to: 'autoimmune',  label: '40% of POI have autoimmune',        w: 3 },
             { from: 'pcos',     to: 'endo',        label: '7-20% co-occurrence',               w: 2 },
