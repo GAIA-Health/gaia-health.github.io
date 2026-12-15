@@ -110,7 +110,7 @@ Scan for these AI-sounding constructs:
 ### CTA Quality (CRITICAL — high bounce-rate impact)
 - [ ] **CTA headline grounded in a clinical standard or the article's own advice** (e.g., "Your doctor can now diagnose endo from your symptoms" not "Track Your Symptoms Effortlessly")
 - [ ] CTA headline cites a guideline, study, or recommendation from the article itself
-- [ ] **Button text is a concrete, achievable goal** (e.g., "Start a 3-Month Symptom Log" not "Download Go Go Gaia Free")
+- [ ] **Button text is a concrete, achievable goal** (e.g., "Start a 3-Month Symptom Log" not "Download Wove Free")
 - [ ] **Subtext is encouraging + specific** (e.g., "Most people spot their first pattern within 2 weeks" not "Join thousands of women...")
 - [ ] Bottom CTA (after FAQ/related articles) is low-pressure: "Still deciding? Just try one." or "Track it for 2 cycles. See what you find."
 - [ ] CTA mid-content or after providing value
@@ -119,10 +119,10 @@ Scan for these AI-sounding constructs:
 - [ ] Social sharing buttons present (top and bottom)
 
 ### De-Branding
-- [ ] No section headings contain "Go Go Gaia" (frame around reader's goal, not the product)
-- [ ] Go Go Gaia mentioned naturally 1-2 times in tracking/app section, not as the section frame
-- [ ] Tracking section heading is reader-goal-focused: "What to Track for Your Doctor" not "What to Track in Go Go Gaia"
-- [ ] For comparison posts: Go Go Gaia is NOT first in Quick Answer list, and transparency disclosure is present
+- [ ] No section headings contain "Wove" (frame around reader's goal, not the product)
+- [ ] Wove mentioned naturally 1-2 times in tracking/app section, not as the section frame
+- [ ] Tracking section heading is reader-goal-focused: "What to Track for Your Doctor" not "What to Track in Wove"
+- [ ] For comparison posts: Wove is NOT first in Quick Answer list, and transparency disclosure is present
 
 ### Above-the-Fold
 - [ ] H1 + lead paragraph + Quick Answer box visible without scrolling (no large image pushing them down)

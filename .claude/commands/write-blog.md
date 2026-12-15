@@ -1,10 +1,10 @@
 ---
-description: Write a new blog post for the Go Go Gaia website following all established guidelines
+description: Write a new blog post for the Wove website following all established guidelines
 ---
 
-# Write Blog Post for Go Go Gaia
+# Write Blog Post for Wove
 
-You are writing a blog post for the Go Go Gaia website (www.go-go-gaia.com). The topic is: **$ARGUMENTS**
+You are writing a blog post for the Wove website (www.go-go-gaia.com). The topic is: **$ARGUMENTS**
 
 Before writing, read these files for context:
 1. The existing blog index to see current posts and avoid duplication: `/Users/abbyholland/Desktop/abby/webdev/gaia-health.github.io/blog/index.html`
@@ -83,7 +83,7 @@ Determine which type of post the topic requires:
 - Medical disclaimer if health-related
 - 3-7 major H2 sections
 - Actionable takeaways
-- Tracking/app section framed around the reader's goal (e.g., "What to Track for Your Doctor"), NOT around the product (never "What to Track in Go Go Gaia" as a heading)
+- Tracking/app section framed around the reader's goal (e.g., "What to Track for Your Doctor"), NOT around the product (never "What to Track in Wove" as a heading)
 - Clinically-grounded CTA (see CTA RULES below)
 - Related articles section
 
@@ -102,7 +102,7 @@ Every blog post is a full HTML page. Use this exact structure:
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>[Under 60 chars, front-load keyword] | Go Go Gaia Blog</title>
+    <title>[Under 60 chars, front-load keyword] | Wove Blog</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="[Under 160 chars, include CTA or question, include primary keyword]">
@@ -117,9 +117,9 @@ Every blog post is a full HTML page. Use this exact structure:
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.go-go-gaia.com/blog/[slug].html">
     <meta property="og:image" content="https://www.go-go-gaia.com/images/[image-path]">
-    <meta property="og:site_name" content="Go Go Gaia">
+    <meta property="og:site_name" content="Wove">
     <meta property="article:published_time" content="[YYYY-MM-DD]">
-    <meta property="article:author" content="Holland Neurotech Inc.">
+    <meta property="article:author" content="Wove Inc.">
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
@@ -146,10 +146,10 @@ Every blog post is a full HTML page. Use this exact structure:
       "@type": "BlogPosting",
       "headline": "[Post Title]",
       "description": "[Meta description]",
-      "author": { "@type": "Organization", "name": "Holland Neurotech Inc." },
+      "author": { "@type": "Organization", "name": "Wove Inc." },
       "publisher": {
         "@type": "Organization",
-        "name": "Holland Neurotech Inc.",
+        "name": "Wove Inc.",
         "logo": { "@type": "ImageObject", "url": "https://www.go-go-gaia.com/Logo1.png" }
       },
       "datePublished": "[YYYY-MM-DD]",
@@ -212,7 +212,7 @@ Every blog post is a full HTML page. Use this exact structure:
                         <img src="../images/[image]" alt="[descriptive alt text]" class="img-fluid rounded mb-4" loading="eager">
                         <p class="lead">[Compelling hook / lead paragraph]</p>
                         <div class="d-flex align-items-center text-muted">
-                            <small>By Go Go Gaia Team</small>
+                            <small>By Wove Team</small>
                             <span class="mx-2">&bull;</span>
                             <small>Published [Month DD, YYYY]</small>
                             <span class="mx-2">&bull;</span>
@@ -275,7 +275,7 @@ If the topic is a comparison post (e.g., "best X app", "X vs Y"), follow ALL of 
 ### Required Sections (in this order)
 1. **H1 Title** (include year and app names for SEO)
 2. **Full Transparency disclaimer** in a `blog-info-box` div:
-   > "This guide is published by Holland Neurotech Inc., the company behind Go Go Gaia. We've worked to provide balanced, fair information about all apps mentioned."
+   > "This guide is published by Wove Inc., the company behind Wove. We've worked to provide balanced, fair information about all apps mentioned."
 3. **Quick Answer box** (`alert alert-light border`) with 1-line picks per category
 4. **Table of Contents** (`bg-light rounded` nav) with anchor links
 5. **Medical disclaimer** (if health-related) using `alert alert-warning border-warning`
@@ -311,23 +311,23 @@ If the topic is a comparison post (e.g., "best X app", "X vs Y"), follow ALL of 
 ```
 
 ### Decision Matrix Format
-Use `alert alert-secondary` for ALL apps (including Go Go Gaia). Do NOT use `alert-primary` for Go Go Gaia and `alert-secondary` for others. Keep the styling consistent to avoid looking biased.
+Use `alert alert-secondary` for ALL apps (including Wove). Do NOT use `alert-primary` for Wove and `alert-secondary` for others. Keep the styling consistent to avoid looking biased.
 
 ### BIAS RULES (CRITICAL)
-- Do NOT lead with Go Go Gaia in every section
+- Do NOT lead with Wove in every section
 - Do NOT use superlatives like "most comprehensive" or "no other app"
-- Do NOT name-drop Go Go Gaia excessively in FAQ answers
-- Position Go Go Gaia as a strong all-in-one option without making other apps look bad
-- Include genuine, honest limitations for Go Go Gaia (e.g., iOS-only, newer app, smaller community)
+- Do NOT name-drop Wove excessively in FAQ answers
+- Position Wove as a strong all-in-one option without making other apps look bad
+- Include genuine, honest limitations for Wove (e.g., iOS-only, newer app, smaller community)
 - Give genuine praise to competitors where deserved
-- Do NOT stack superlatives for Go Go Gaia ("most comprehensive," "no other app," "unique" back to back reads like a sales pitch)
-- State Go Go Gaia's advantages as facts, not claims. "Tracks symptoms, nutrition, fitness, mood, sleep, and cycle in one free app" is better than "The most comprehensive free feature set"
-- In FAQ answers, don't always lead with Go Go Gaia. Mention it naturally where relevant, but some answers shouldn't name any specific app.
-- The Final Thoughts section should NOT lead with Go Go Gaia. Lead with general advice or list apps by use case, with Go Go Gaia mentioned naturally (not first).
+- Do NOT stack superlatives for Wove ("most comprehensive," "no other app," "unique" back to back reads like a sales pitch)
+- State Wove's advantages as facts, not claims. "Tracks symptoms, nutrition, fitness, mood, sleep, and cycle in one free app" is better than "The most comprehensive free feature set"
+- In FAQ answers, don't always lead with Wove. Mention it naturally where relevant, but some answers shouldn't name any specific app.
+- The Final Thoughts section should NOT lead with Wove. Lead with general advice or list apps by use case, with Wove mentioned naturally (not first).
 - Use the word "comprehensive" sparingly and never as "comprehensive solution." Say "all-in-one" or just list what it tracks.
 
 ### COMPETITOR RESPECT RULES (CRITICAL)
-Our unique selling point is that we're all-in-one. We don't need to take competitors down to win. Lead with what Go Go Gaia offers, not what others lack.
+Our unique selling point is that we're all-in-one. We don't need to take competitors down to win. Lead with what Wove offers, not what others lack.
 
 - State facts without editorializing. "No nutrition tracking" is fine. "Lacks even basic nutrition tracking" is not.
 - Frame limitations as what the user experiences, not what the competitor is doing wrong. "Free users see regular prompts to upgrade" not "Increasingly aggressive upselling."
@@ -396,11 +396,11 @@ CTAs should feel like useful advice, not a sales pitch. Apply these rules to eve
 - **Good:** "ACOG recommends tracking symptoms for 2 cycles to support a PMS diagnosis. Start a 2-cycle tracking log."
 - **Good:** "Your doctor can now diagnose endo from your symptoms. Give them the data."
 - **Bad:** "Track Your Symptoms. Build Your Case. Get the Care You Deserve." (slogany)
-- **Bad:** "Track PMS Effortlessly with Go Go Gaia" (product-first)
+- **Bad:** "Track PMS Effortlessly with Wove" (product-first)
 
 ### 2. Button text = concrete, achievable goal
 - **Good:** "Start a 3-Month Symptom Log", "Start a 2-Cycle Tracking Log"
-- **Bad:** "Download Go Go Gaia Free" (generic), "Get Started" (vague)
+- **Bad:** "Download Wove Free" (generic), "Get Started" (vague)
 
 ### 3. Subtext = encouraging + specific
 - **Good:** "Most people spot their first pain-cycle pattern within 2 weeks."
@@ -416,10 +416,10 @@ After FAQ/related articles, use a soft close: "Still deciding? Just try one." or
 
 The product should be mentioned naturally, never as the frame. These rules apply to all post types:
 
-1. **Never use "Go Go Gaia" in a section heading.** Frame headings around the reader's goal: "What to Track for Your Doctor" not "What to Track in Go Go Gaia". "How Tracking Helps" not "How Go Go Gaia Helps".
-2. **Mention Go Go Gaia once or twice in the tracking/app section, naturally.** "A tracking app like Go Go Gaia can show you patterns like..." not "Go Go Gaia's correlation insights do the analysis for you."
-3. **Don't list Go Go Gaia features in prose.** If you name features, frame them as what the reader gets: "you can see patterns like 'pain is 40% higher in the luteal phase'" not "Go Go Gaia's correlation engine identifies cross-metric patterns."
-4. **The CTA box is where Go Go Gaia gets named directly.** That's the one place where a direct product mention is expected. Everywhere else, the article should read as genuinely helpful even if Go Go Gaia didn't exist.
+1. **Never use "Wove" in a section heading.** Frame headings around the reader's goal: "What to Track for Your Doctor" not "What to Track in Wove". "How Tracking Helps" not "How Wove Helps".
+2. **Mention Wove once or twice in the tracking/app section, naturally.** "A tracking app like Wove can show you patterns like..." not "Wove's correlation insights do the analysis for you."
+3. **Don't list Wove features in prose.** If you name features, frame them as what the reader gets: "you can see patterns like 'pain is 40% higher in the luteal phase'" not "Wove's correlation engine identifies cross-metric patterns."
+4. **The CTA box is where Wove gets named directly.** That's the one place where a direct product mention is expected. Everywhere else, the article should read as genuinely helpful even if Wove didn't exist.
 
 ---
 
@@ -450,8 +450,8 @@ The first screenful the reader sees determines bounce rate. Prioritize useful co
 - [ ] Subheadings every 150-300 words
 - [ ] Medical disclaimer included (if health-related)
 - [ ] CTA is clinically-grounded with a concrete button goal (see CTA RULES)
-- [ ] No section headings mention "Go Go Gaia" (see DE-BRANDING RULES)
-- [ ] Go Go Gaia mentioned naturally 1-2 times in tracking section, not as the frame
+- [ ] No section headings mention "Wove" (see DE-BRANDING RULES)
+- [ ] Wove mentioned naturally 1-2 times in tracking section, not as the frame
 
 ---
 
@@ -524,8 +524,8 @@ These rules were established through iterative writing, reviewing, and bounce-ra
 ### From PCOS comparison post (March 2026)
 1. **Em-dashes are everywhere by default.** Actively watch for them. They sneak into every sentence. Replace with periods, commas, or colons.
 2. **"Comprehensive" is a corporate word.** Use "all-in-one" or just list what's included.
-3. **Visual styling matters for bias.** All decision matrix boxes must use the same CSS class (alert-secondary). Don't highlight Go Go Gaia differently.
-4. **FAQ answers are easy to over-promote in.** Write FAQ answers that genuinely help. Don't name-drop Go Go Gaia in every answer.
+3. **Visual styling matters for bias.** All decision matrix boxes must use the same CSS class (alert-secondary). Don't highlight Wove differently.
+4. **FAQ answers are easy to over-promote in.** Write FAQ answers that genuinely help. Don't name-drop Wove in every answer.
 5. **Competitor limitations should read like neutral observations, not attacks.** If a sentence would make a competitor's team feel unfairly targeted, soften it.
 6. **Our USP sells itself.** We're the all-in-one tracker. We don't need to point out what others lack. Just describe what we do and let readers draw their own conclusions.
 7. **Always include a "Worth Noting" callout** for adjacent tools (hardware monitors, complementary apps) that don't warrant full profiles but readers should know about.
@@ -534,9 +534,9 @@ These rules were established through iterative writing, reviewing, and bounce-ra
 ### From period tracker + PMS guide reworks (April 2026, bounce-rate fixes)
 9. **Above-the-fold content wins or loses the reader.** H1, lead, and Quick Answer must be visible without scrolling. Move images below the ToC with `loading="lazy"`. Don't let a stock photo push useful content off-screen.
 10. **Lead paragraphs must be concrete.** "This guide covers [specific thing 1], [specific thing 2], and [specific thing 3]" beats "This guide gives you the knowledge and tools." Tell people exactly what they'll get.
-11. **CTAs need clinical backing, not slogans.** "Your doctor will ask for this data" (citing ACOG) converts better than "Track Your Symptoms Effortlessly." Ground every CTA in a clinical standard, guideline, or the article's own actionable advice. Button text should be a concrete goal ("Start a 2-Cycle Tracking Log") not generic ("Download Go Go Gaia Free").
-12. **Never put "Go Go Gaia" in a section heading.** Frame sections around the reader's goal. "What to Track for Your Doctor" not "What to Track in Go Go Gaia." The product gets named once or twice naturally in the body, and in the CTA box. That's enough.
-13. **Transparency disclosure in comparison posts.** Move Go Go Gaia to last in Quick Answer lists. Add a short disclosure: "We make Go Go Gaia. We included it because we think it's a strong option, but we'll be honest about its limitations too."
+11. **CTAs need clinical backing, not slogans.** "Your doctor will ask for this data" (citing ACOG) converts better than "Track Your Symptoms Effortlessly." Ground every CTA in a clinical standard, guideline, or the article's own actionable advice. Button text should be a concrete goal ("Start a 2-Cycle Tracking Log") not generic ("Download Wove Free").
+12. **Never put "Wove" in a section heading.** Frame sections around the reader's goal. "What to Track for Your Doctor" not "What to Track in Wove." The product gets named once or twice naturally in the body, and in the CTA box. That's enough.
+13. **Transparency disclosure in comparison posts.** Move Wove to last in Quick Answer lists. Add a short disclosure: "We make Wove. We included it because we think it's a strong option, but we'll be honest about its limitations too."
 14. **Bottom CTA should be low-pressure.** "Still deciding? Just try one." or "Track it for 2 cycles. See what you find." Not a restatement of the mid-article pitch.
 
 ### From May 2026 traffic + conversion analytics
@@ -552,4 +552,4 @@ The strategy is paying off: web traffic doubled in the May 22 28-day window (1,0
 
 ## FINAL REMINDER
 
-Write like a knowledgeable friend who did the research, not like a marketer writing copy. If any sentence sounds like it came from a press release, rewrite it. Be honest about Go Go Gaia's limitations. Give competitors genuine credit where they deserve it. Help the reader make the right decision for THEM, even if that means choosing a different app.
+Write like a knowledgeable friend who did the research, not like a marketer writing copy. If any sentence sounds like it came from a press release, rewrite it. Be honest about Wove's limitations. Give competitors genuine credit where they deserve it. Help the reader make the right decision for THEM, even if that means choosing a different app.
