@@ -71,17 +71,23 @@ async function cmdApply(cfgPath, doApply) {
   const { out } = await snapshot();
   const reqs = [];
   const group = out.find((x) => x.g.attributes.referenceName === cfg.group.referenceName) || out[0];
+  // Two rows can share a locale: the APPROVED one (live; Apple refuses edits to it) and an editable
+  // draft. Write to the draft. Rows that already carry the target text are left alone.
+  const pick = (rows, locale) => { const m = rows.filter((l) => l.attributes.locale === locale); return m.find((l) => l.attributes.state !== 'APPROVED') || m[0]; };
+  const same = (what, locale, ex) => console.log(`SAME ${what}/${locale} ${ex.id} (${ex.attributes.state ?? ''}) already has the target text`);
   for (const [locale, v] of Object.entries(cfg.group.locales)) {
-    const ex = group.gl.find((l) => l.attributes.locale === locale);
-    if (ex) reqs.push(['PATCH', `/v1/subscriptionGroupLocalizations/${ex.id}`, { data: { type: 'subscriptionGroupLocalizations', id: ex.id, attributes: { name: v.name } } }]);
+    const ex = pick(group.gl, locale);
+    if (ex && ex.attributes.name === v.name) same('group', locale, ex);
+    else if (ex) reqs.push(['PATCH', `/v1/subscriptionGroupLocalizations/${ex.id}`, { data: { type: 'subscriptionGroupLocalizations', id: ex.id, attributes: { name: v.name } } }]);
     else reqs.push(['POST', '/v1/subscriptionGroupLocalizations', { data: { type: 'subscriptionGroupLocalizations', attributes: { locale, name: v.name }, relationships: { subscriptionGroup: { data: { type: 'subscriptionGroups', id: group.g.id } } } } }]);
   }
   for (const sc of cfg.subscriptions) {
     const sub = group.subs.find((s) => s.attributes.productId === sc.productId);
     if (!sub) throw new Error(`No subscription with productId ${sc.productId}`);
     for (const [locale, v] of Object.entries(sc.locales)) {
-      const ex = group.sl[sub.id].find((l) => l.attributes.locale === locale);
-      if (ex) reqs.push(['PATCH', `/v1/subscriptionLocalizations/${ex.id}`, { data: { type: 'subscriptionLocalizations', id: ex.id, attributes: { name: v.name, description: v.description } } }]);
+      const ex = pick(group.sl[sub.id], locale);
+      if (ex && ex.attributes.name === v.name && (ex.attributes.description ?? '') === (v.description ?? '')) same(sc.productId, locale, ex);
+      else if (ex) reqs.push(['PATCH', `/v1/subscriptionLocalizations/${ex.id}`, { data: { type: 'subscriptionLocalizations', id: ex.id, attributes: { name: v.name, description: v.description } } }]);
       else reqs.push(['POST', '/v1/subscriptionLocalizations', { data: { type: 'subscriptionLocalizations', attributes: { locale, name: v.name, description: v.description }, relationships: { subscription: { data: { type: 'subscriptions', id: sub.id } } } } }]);
     }
   }
