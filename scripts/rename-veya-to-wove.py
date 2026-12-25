@@ -34,8 +34,13 @@ SKIP_DIRS = (".claude/", "tests/", "scripts/", "node_modules/")
 EXTRA_FILES = ["llms.txt", "js/brand.js"]
 STUB = re.compile(r'http-equiv="refresh"', re.I)
 
-# Dated citations of the App Store listing under its name at the time. Held out.
+# Dated citations of the App Store listing under its name at the time, and the
+# "formerly" mentions that keep the old name findable. Held out.
 CITATIONS = [
+    "formerly Veya",
+    "called Veya",
+    "same as Veya and Go Go Gaia",
+    '"alternateName": ["Veya", "Go Go Gaia"]',
     '"Veya: Womens Health Tracker" listing',
     "Veya: Womens Health Tracker, App Store listing",
 ]
